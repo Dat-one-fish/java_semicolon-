@@ -23,7 +23,7 @@ public class NokiaOne {
     System.out.println("11. Clock");
     System.out.println("12. Profiles");
     System.out.println("13. SIM services");
-    System.out.println("0. Exit phone");
+    System.out.println("0. Turn off phone");
    
 
     int choice = input.nextInt();
@@ -93,7 +93,7 @@ break;
 break;
     default: System.out.println("Invalid input.");
 break;
-    case 0: System.out.println("-> i wanna LEAVE");
+   
 
     }
 }
@@ -153,7 +153,7 @@ break;
     System.out.println("1. Message centre number");
     System.out.println("2. Messages sent as");
     System.out.println("3. Message validity");
-    System.out.println("0. Back");
+   
 
     messagetwoopt = input.nextInt();
 
@@ -166,7 +166,7 @@ break;
     System.out.println("1. Delivery reports");
     System.out.println("2. Reply via same centre");
     System.out.println("3. Character support");
-    System.out.println("0. Back");
+
 
     messagethreeopt = input.nextInt();
 
