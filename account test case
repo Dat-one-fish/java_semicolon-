@@ -1,0 +1,6 @@
+Test | What It Tests               | Input                               | Expected Result
+-----+-----------------------------+-------------------------------------+----------------
+1    | Deposit positive amount     | balance = 500.0, amount = 200.0     | 700.0
+2    | Withdraw valid amount       | balance = 500.0, amount = 150.0     | 350.0
+3    | Withdraw more than balance  | balance = 500.0, amount = 900.0     | 500.0
+4    | Negative deposit amount     | balance = 500.0, amount = -50.0     | 500.0

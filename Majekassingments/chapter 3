@@ -1,0 +1,9 @@
+chapter 3 
+
+3.5) the new keyword creates memory for the object scanner while its running.
+3.6) you would have to take out the key word (string [] arg) and create the no parameters yourself because java does not do it normally.
+3.7) instance variables are the representation of an objects attributes.
+3.8) the java program comes with the default java.lang file meaning that system and string do not need to be imported.
+3.9) you can use scanner without importing but using either its full java name or creationg your own scanner method.
+3.10) in a private instance variable, if a set and get is not established , the file might not be accessible to other classes.
+ 

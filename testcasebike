@@ -1,0 +1,35 @@
+Precondition (Given that)          | Action (When) | Assertion (Check that)
+
+
+
+I HAVE BIKE 
+I TURN IT ON                       | I turn it on | IT IS ON
+
+
+I HAVE BIKE
+IT WAS ON                          | I turn it off | IT IF OFF
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 0  | When I accelerate | SPEED INCREASES TO 1
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 21 | When I accelerate | SPEED INCREASES TO 23
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 31 | When I accelerate | SPEED INCREASES TO 34
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 41 | When I accelerate | SPEED INCREASES TO 45
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 10 | When I decelerate | SPEED DECREASES TO 9
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 24 | When I decelerate | SPEED DECREASES TO 22
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 35 | When I decelerate | SPEED DECREASES TO 32
+
+
+I HAVE BIKE BIKE IS ON SPEED IS 44 | When I decelerate | SPEED DECREASES TO 40
+
