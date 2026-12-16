@@ -25,32 +25,62 @@ class DiaryTest {
 
     @Test
     void nullUsernameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Diary(null, "1234"));
+        try {
+            new Diary(null, "1234");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void emptyUsernameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Diary("", "1234"));
+        try {
+            new Diary("", "1234");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void blankUsernameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Diary("   ", "1234"));
+        try {
+            new Diary(" ", "1234");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void nullPasswordIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Diary("Aliyah", null));
+        try {
+            new Diary("Aliyah", null);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void emptyPasswordIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Diary("Aliyah", ""));
+        try {
+            new Diary("Aliyah", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void blankPasswordIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Diary("Aliyah", "   "));
+        try {
+            new Diary("Aliyah", " ");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -63,21 +93,36 @@ class DiaryTest {
     @Test
     void wrongPasswordIsRejectedAndDiaryStaysLocked() {
         Diary diary = new Diary("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.unlockDiary("0000"));
+        try {
+            diary.unlockDiary("0000");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertTrue(diary.isLocked());
     }
 
     @Test
     void nullPasswordCannotUnlockDiary() {
         Diary diary = new Diary("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.unlockDiary(null));
+        try {
+            diary.unlockDiary(null);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertTrue(diary.isLocked());
     }
 
     @Test
     void passwordIsCaseSensitive() {
         Diary diary = new Diary("Aliyah", "Secret");
-        assertThrows(IllegalArgumentException.class, () -> diary.unlockDiary("secret"));
+        try {
+            diary.unlockDiary("secret");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertTrue(diary.isLocked());
     }
 
@@ -108,7 +153,12 @@ class DiaryTest {
     @Test
     void createEntryOnLockedDiaryIsRejected() {
         Diary diary = new Diary("Aliyah", "1234");
-        assertThrows(IllegalStateException.class, () -> diary.createEntry("Title", "Body"));
+        try {
+            diary.createEntry("Title", "Body");
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -117,7 +167,12 @@ class DiaryTest {
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
         diary.lockDiary();
-        assertThrows(IllegalStateException.class, () -> diary.findEntryById(1));
+        try {
+            diary.findEntryById(1);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -126,7 +181,12 @@ class DiaryTest {
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
         diary.lockDiary();
-        assertThrows(IllegalStateException.class, () -> diary.updateEntry(1, "New", "New"));
+        try {
+            diary.updateEntry(1, "New", "New");
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -135,13 +195,23 @@ class DiaryTest {
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
         diary.lockDiary();
-        assertThrows(IllegalStateException.class, () -> diary.deleteEntry(1));
+        try {
+            diary.deleteEntry(1);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void getEntriesOnLockedDiaryIsRejected() {
         Diary diary = new Diary("Aliyah", "1234");
-        assertThrows(IllegalStateException.class, () -> diary.getEntries());
+        try {
+            diary.getEntries();
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -205,7 +275,12 @@ class DiaryTest {
     void entryWithEmptyTitleIsNotCreated() {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.createEntry("", "Body"));
+        try {
+            diary.createEntry("", "Body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(0, diary.getEntries().size());
     }
 
@@ -213,7 +288,12 @@ class DiaryTest {
     void entryWithEmptyBodyIsNotCreated() {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.createEntry("Title", ""));
+        try {
+            diary.createEntry("Title", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(0, diary.getEntries().size());
     }
 
@@ -221,7 +301,12 @@ class DiaryTest {
     void failedCreateDoesNotUseUpAnId() {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.createEntry("", "Body"));
+        try {
+            diary.createEntry("", "Body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         diary.createEntry("Title", "Body");
         assertEquals(1, diary.getEntries().get(0).getId());
     }
@@ -232,7 +317,12 @@ class DiaryTest {
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
         List<Entry> entries = diary.getEntries();
-        assertThrows(UnsupportedOperationException.class, entries::clear);
+        try {
+            entries.clear();
+            fail("Expected UnsupportedOperationException");
+        } catch (UnsupportedOperationException e) {
+            assertNotNull(e);
+        }
         assertEquals(1, diary.getEntries().size());
     }
 
@@ -251,14 +341,24 @@ class DiaryTest {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
-        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(99));
+        try {
+            diary.findEntryById(99);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void findEntryInEmptyDiaryIsRejected() {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(1));
+        try {
+            diary.findEntryById(1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -266,8 +366,18 @@ class DiaryTest {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
-        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(0));
-        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(-1));
+        try {
+            diary.findEntryById(0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
+        try {
+            diary.findEntryById(-1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -307,7 +417,12 @@ class DiaryTest {
     void updateMissingEntryIsRejected() {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.updateEntry(99, "Title", "Body"));
+        try {
+            diary.updateEntry(99, "Title", "Body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -315,7 +430,12 @@ class DiaryTest {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
         diary.createEntry("Old title", "Old body");
-        assertThrows(IllegalArgumentException.class, () -> diary.updateEntry(1, "", "New body"));
+        try {
+            diary.updateEntry(1, "", "New body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals("Old title", diary.findEntryById(1).getTitle());
         assertEquals("Old body", diary.findEntryById(1).getBody());
     }
@@ -325,7 +445,12 @@ class DiaryTest {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
         diary.createEntry("Old title", "Old body");
-        assertThrows(IllegalArgumentException.class, () -> diary.updateEntry(1, "New title", ""));
+        try {
+            diary.updateEntry(1, "New title", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals("Old title", diary.findEntryById(1).getTitle());
         assertEquals("Old body", diary.findEntryById(1).getBody());
     }
@@ -337,7 +462,12 @@ class DiaryTest {
         diary.createEntry("Title", "Body");
         diary.deleteEntry(1);
         assertEquals(0, diary.getEntries().size());
-        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(1));
+        try {
+            diary.findEntryById(1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -355,7 +485,12 @@ class DiaryTest {
     void deleteMissingEntryIsRejected() {
         Diary diary = new Diary("Aliyah", "1234");
         diary.unlockDiary("1234");
-        assertThrows(IllegalArgumentException.class, () -> diary.deleteEntry(99));
+        try {
+            diary.deleteEntry(99);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -364,7 +499,12 @@ class DiaryTest {
         diary.unlockDiary("1234");
         diary.createEntry("Title", "Body");
         diary.deleteEntry(1);
-        assertThrows(IllegalArgumentException.class, () -> diary.deleteEntry(1));
+        try {
+            diary.deleteEntry(1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test

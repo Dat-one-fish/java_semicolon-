@@ -26,22 +26,42 @@ class AccountTest {
 
     @Test
     void nullOwnerNameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Account(2, null, 0));
+        try {
+            new Account(2, null, 0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void emptyOwnerNameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Account(2, "", 0));
+        try {
+            new Account(2, "", 0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void blankOwnerNameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Account(2, "   ", 0));
+        try {
+            new Account(2, " ", 0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void negativeStartingBalanceIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Account(2, "Deo", -1));
+        try {
+            new Account(2, "Deo", -1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -62,19 +82,34 @@ class AccountTest {
     @Test
     void depositOfZeroIsRejected() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalArgumentException.class, () -> account.deposit(0));
+        try {
+            account.deposit(0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void negativeDepositIsRejected() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalArgumentException.class, () -> account.deposit(-10));
+        try {
+            account.deposit(-10);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void failedDepositKeepsBalance() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalArgumentException.class, () -> account.deposit(-10));
+        try {
+            account.deposit(-10);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(100, account.getBalance());
     }
 
@@ -95,32 +130,57 @@ class AccountTest {
     @Test
     void withdrawOfZeroIsRejected() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalArgumentException.class, () -> account.withdraw(0));
+        try {
+            account.withdraw(0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void negativeWithdrawIsRejected() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalArgumentException.class, () -> account.withdraw(-5));
+        try {
+            account.withdraw(-5);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void withdrawingTooMuchIsRejected() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalStateException.class, () -> account.withdraw(101));
+        try {
+            account.withdraw(101);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void failedWithdrawKeepsBalance() {
         Account account = new Account(1, "Aliyah", 100);
-        assertThrows(IllegalStateException.class, () -> account.withdraw(500));
+        try {
+            account.withdraw(500);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(100, account.getBalance());
     }
 
     @Test
     void cannotWithdrawFromEmptyAccount() {
         Account account = new Account(2, "Deo", 0);
-        assertThrows(IllegalStateException.class, () -> account.withdraw(1));
+        try {
+            account.withdraw(1);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test

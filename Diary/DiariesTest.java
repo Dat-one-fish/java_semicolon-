@@ -73,23 +73,43 @@ class DiariesTest {
     void duplicateUsernameIsRejected() {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.add("Aliyah", "9999"));
+        try {
+            diaries.add("Aliyah", "9999");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void duplicateUsernameWithExtraSpacesIsRejected() {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.add("  Aliyah  ", "9999"));
+        try {
+            diaries.add(" Aliyah ", "9999");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void rejectedDuplicateKeepsTheOriginalPassword() {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.add("Aliyah", "9999"));
+        try {
+            diaries.add("Aliyah", "9999");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         Diary diary = diaries.findByUsername("Aliyah");
-        assertThrows(IllegalArgumentException.class, () -> diary.unlockDiary("9999"));
+        try {
+            diary.unlockDiary("9999");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         diary.unlockDiary("1234");
         assertFalse(diary.isLocked());
     }
@@ -105,40 +125,75 @@ class DiariesTest {
     @Test
     void addWithEmptyUsernameIsRejected() {
         Diaries diaries = new Diaries();
-        assertThrows(IllegalArgumentException.class, () -> diaries.add("", "1234"));
+        try {
+            diaries.add("", "1234");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void addWithEmptyPasswordIsRejected() {
         Diaries diaries = new Diaries();
-        assertThrows(IllegalArgumentException.class, () -> diaries.add("Aliyah", ""));
+        try {
+            diaries.add("Aliyah", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void rejectedAddDoesNotStoreADiary() {
         Diaries diaries = new Diaries();
-        assertThrows(IllegalArgumentException.class, () -> diaries.add("Aliyah", ""));
-        assertThrows(IllegalArgumentException.class, () -> diaries.findByUsername("Aliyah"));
+        try {
+            diaries.add("Aliyah", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
+        try {
+            diaries.findByUsername("Aliyah");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void findMissingUsernameIsRejected() {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.findByUsername("Deo"));
+        try {
+            diaries.findByUsername("Deo");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void findInEmptyDiariesIsRejected() {
         Diaries diaries = new Diaries();
-        assertThrows(IllegalArgumentException.class, () -> diaries.findByUsername("Aliyah"));
+        try {
+            diaries.findByUsername("Aliyah");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void findWithNullUsernameIsRejected() {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.findByUsername(null));
+        try {
+            diaries.findByUsername(null);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -146,21 +201,36 @@ class DiariesTest {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
         diaries.delete("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.findByUsername("Aliyah"));
+        try {
+            diaries.findByUsername("Aliyah");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void deleteWithWrongPasswordKeepsTheDiary() {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.delete("Aliyah", "0000"));
+        try {
+            diaries.delete("Aliyah", "0000");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals("Aliyah", diaries.findByUsername("Aliyah").getUsername());
     }
 
     @Test
     void deleteMissingDiaryIsRejected() {
         Diaries diaries = new Diaries();
-        assertThrows(IllegalArgumentException.class, () -> diaries.delete("Aliyah", "1234"));
+        try {
+            diaries.delete("Aliyah", "1234");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -168,7 +238,12 @@ class DiariesTest {
         Diaries diaries = new Diaries();
         diaries.add("Aliyah", "1234");
         diaries.delete("Aliyah", "1234");
-        assertThrows(IllegalArgumentException.class, () -> diaries.delete("Aliyah", "1234"));
+        try {
+            diaries.delete("Aliyah", "1234");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test

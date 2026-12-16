@@ -25,17 +25,32 @@ class BankTest {
 
     @Test
     void nullBankNameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Bank(null));
+        try {
+            new Bank(null);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void emptyBankNameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Bank(""));
+        try {
+            new Bank("");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void blankBankNameIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Bank("   "));
+        try {
+            new Bank(" ");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -84,21 +99,36 @@ class BankTest {
     @Test
     void invalidOwnerDoesNotCreateAccount() {
         Bank bank = new Bank("Test Bank");
-        assertThrows(IllegalArgumentException.class, () -> bank.createAccount("", 0));
+        try {
+            bank.createAccount("", 0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(0, bank.getAccounts().size());
     }
 
     @Test
     void negativeStartingBalanceDoesNotCreateAccount() {
         Bank bank = new Bank("Test Bank");
-        assertThrows(IllegalArgumentException.class, () -> bank.createAccount("Priest", -1));
+        try {
+            bank.createAccount("Priest", -1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(0, bank.getAccounts().size());
     }
 
     @Test
     void failedCreateDoesNotUseUpANumber() {
         Bank bank = new Bank("Test Bank");
-        assertThrows(IllegalArgumentException.class, () -> bank.createAccount("", 0));
+        try {
+            bank.createAccount("", 0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         Account priest = bank.createAccount("Priest", 0);
         assertEquals(1001, priest.getAccountNumber());
     }
@@ -108,7 +138,12 @@ class BankTest {
         Bank bank = new Bank("Test Bank");
         bank.createAccount("Aliyah", 500);
         List<Account> accounts = bank.getAccounts();
-        assertThrows(UnsupportedOperationException.class, accounts::clear);
+        try {
+            accounts.clear();
+            fail("Expected UnsupportedOperationException");
+        } catch (UnsupportedOperationException e) {
+            assertNotNull(e);
+        }
         assertEquals(1, bank.getAccounts().size());
     }
 
@@ -125,13 +160,23 @@ class BankTest {
     void findMissingAccountIsRejected() {
         Bank bank = new Bank("Test Bank");
         bank.createAccount("Aliyah", 500);
-        assertThrows(IllegalArgumentException.class, () -> bank.findAccount(9999));
+        try {
+            bank.findAccount(9999);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void findAccountInEmptyBankIsRejected() {
         Bank bank = new Bank("Test Bank");
-        assertThrows(IllegalArgumentException.class, () -> bank.findAccount(1001));
+        try {
+            bank.findAccount(1001);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -179,7 +224,12 @@ class BankTest {
         Bank bank = new Bank("Test Bank");
         Account aliyah = bank.createAccount("Aliyah", 500);
         Account deo = bank.createAccount("Deo", 100);
-        assertThrows(IllegalStateException.class, () -> bank.transfer(1001, 1002, 501));
+        try {
+            bank.transfer(1001, 1002, 501);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(500, aliyah.getBalance());
         assertEquals(100, deo.getBalance());
     }
@@ -189,7 +239,12 @@ class BankTest {
         Bank bank = new Bank("Test Bank");
         Account aliyah = bank.createAccount("Aliyah", 500);
         Account deo = bank.createAccount("Deo", 100);
-        assertThrows(IllegalArgumentException.class, () -> bank.transfer(1001, 1002, 0));
+        try {
+            bank.transfer(1001, 1002, 0);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(500, aliyah.getBalance());
         assertEquals(100, deo.getBalance());
     }
@@ -199,7 +254,12 @@ class BankTest {
         Bank bank = new Bank("Test Bank");
         Account aliyah = bank.createAccount("Aliyah", 500);
         Account deo = bank.createAccount("Deo", 100);
-        assertThrows(IllegalArgumentException.class, () -> bank.transfer(1001, 1002, -50));
+        try {
+            bank.transfer(1001, 1002, -50);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(500, aliyah.getBalance());
         assertEquals(100, deo.getBalance());
     }
@@ -208,7 +268,12 @@ class BankTest {
     void transferFromMissingAccountIsRejected() {
         Bank bank = new Bank("Test Bank");
         Account deo = bank.createAccount("Deo", 100);
-        assertThrows(IllegalArgumentException.class, () -> bank.transfer(9999, 1001, 10));
+        try {
+            bank.transfer(9999, 1001, 10);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(100, deo.getBalance());
     }
 
@@ -216,7 +281,12 @@ class BankTest {
     void transferToMissingAccountChangesNothing() {
         Bank bank = new Bank("Test Bank");
         Account aliyah = bank.createAccount("Aliyah", 500);
-        assertThrows(IllegalArgumentException.class, () -> bank.transfer(1001, 9999, 10));
+        try {
+            bank.transfer(1001, 9999, 10);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(500, aliyah.getBalance());
     }
 
@@ -224,7 +294,12 @@ class BankTest {
     void transferToSameAccountIsRejected() {
         Bank bank = new Bank("Test Bank");
         Account aliyah = bank.createAccount("Aliyah", 500);
-        assertThrows(IllegalArgumentException.class, () -> bank.transfer(1001, 1001, 10));
+        try {
+            bank.transfer(1001, 1001, 10);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals(500, aliyah.getBalance());
     }
 
@@ -233,7 +308,12 @@ class BankTest {
         Bank bank = new Bank("Test Bank");
         bank.createAccount("Aliyah", 500);
         bank.createAccount("Priest", 0);
-        assertThrows(IllegalStateException.class, () -> bank.transfer(1002, 1001, 1));
+        try {
+            bank.transfer(1002, 1001, 1);
+            fail("Expected IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test

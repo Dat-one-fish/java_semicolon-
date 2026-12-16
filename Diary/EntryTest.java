@@ -37,32 +37,62 @@ class EntryTest {
 
     @Test
     void nullTitleIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Entry(1, null, "Body"));
+        try {
+            new Entry(1, null, "Body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void emptyTitleIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Entry(1, "", "Body"));
+        try {
+            new Entry(1, "", "Body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void blankTitleIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Entry(1, "   ", "Body"));
+        try {
+            new Entry(1, " ", "Body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void nullBodyIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Entry(1, "Title", null));
+        try {
+            new Entry(1, "Title", null);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void emptyBodyIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Entry(1, "Title", ""));
+        try {
+            new Entry(1, "Title", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void blankBodyIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Entry(1, "Title", "   "));
+        try {
+            new Entry(1, "Title", " ");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
@@ -93,19 +123,34 @@ class EntryTest {
     @Test
     void updateWithEmptyTitleIsRejected() {
         Entry entry = new Entry(1, "Old title", "Old body");
-        assertThrows(IllegalArgumentException.class, () -> entry.update("", "New body"));
+        try {
+            entry.update("", "New body");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void updateWithEmptyBodyIsRejected() {
         Entry entry = new Entry(1, "Old title", "Old body");
-        assertThrows(IllegalArgumentException.class, () -> entry.update("New title", ""));
+        try {
+            entry.update("New title", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
     }
 
     @Test
     void failedUpdateKeepsOldText() {
         Entry entry = new Entry(1, "Old title", "Old body");
-        assertThrows(IllegalArgumentException.class, () -> entry.update("New title", ""));
+        try {
+            entry.update("New title", "");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertNotNull(e.getMessage());
+        }
         assertEquals("Old title", entry.getTitle());
         assertEquals("Old body", entry.getBody());
     }
