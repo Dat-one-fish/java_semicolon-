@@ -22,29 +22,56 @@ public class Bank {
         return List.copyOf(accounts);
     }
 
-    public Account createAccount(String ownerName, double startingBalance) {
-        Account account = new Account(nextAccountNumber, ownerName, startingBalance);
-        accounts.add(account);
-        nextAccountNumber++;
-        return account;
+    public void deposit(int number, int amount) {
+        findAccount(number).deposit(amount);
     }
 
-    public Account findAccount(int accountNumber) {
-        for (Account account : accounts) {
-            if (account.getAccountNumber() == accountNumber) {
-                return account;
-            }
-        }
-        throw new IllegalArgumentException("Account not found: " + accountNumber);
+    public void withdraw(int number, int amount, String pin) {
+        findAccount(number).withdraw(amount, pin);
     }
 
-    public void transfer(int fromNumber, int toNumber, double amount) {
+    public void transfer(int fromNumber, int toNumber, int amount, String pin) {
         if (fromNumber == toNumber) {
             throw new IllegalArgumentException("Cannot transfer to the same account");
         }
         Account from = findAccount(fromNumber);
         Account to = findAccount(toNumber);
-        from.withdraw(amount);
-        to.deposit(amount);
+        from.withdraw(amount, pin);
+        try {
+            to.deposit(amount);
+        } catch (InvalidAmountException e) {
+            from.deposit(amount);
+            throw e;
+        }
+    }
+
+    public int checkBalance(int number, String pin) {
+        return findAccount(number).checkBalance(pin);
+    }
+
+    public Account registerCustomer(String firstName, String lastName, String pin) {
+        if (firstName == null || firstName.isBlank() || lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("First and last name cannot be empty");
+        }
+        String fullName = firstName.trim() + " " + lastName.trim();
+        Account account = new Account(fullName, pin, nextAccountNumber);
+        accounts.add(account);
+        nextAccountNumber++;
+        return account;
+    }
+
+    public void removeAccount(int number, String pin) {
+        Account account = findAccount(number);
+        account.checkBalance(pin); // throws if the PIN is wrong
+        accounts.remove(account);
+    }
+
+    public Account findAccount(int number) {
+        for (Account account : accounts) {
+            if (account.getNumber() == number) {
+                return account;
+            }
+        }
+        throw new IllegalArgumentException("Account not found: " + number);
     }
 }

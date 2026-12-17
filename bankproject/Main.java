@@ -2,15 +2,13 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
+    private static Bank bank;
 
-        Bank bank = null;
+    public static void main(String[] args) {
         while (bank == null) {
             try {
-                System.out.print("Enter the bank name: ");
-                String bankName = scanner.nextLine();
-                bank = new Bank(bankName);
+                bank = new Bank(ask("Enter the bank name: "));
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
             }
@@ -18,101 +16,86 @@ public class Main {
 
         boolean running = true;
         while (running) {
-            printMenu(bank);
-            System.out.print("Choose an option: ");
-            String choice = scanner.nextLine();
+            printMenu();
+            String choice = ask("Choose an option: ");
             try {
                 switch (choice) {
-                    case "1":
-                        createAccount(bank, scanner);
-                        break;
-                    case "2":
-                        showAccounts(bank);
-                        break;
-                    case "3":
-                        deposit(bank, scanner);
-                        break;
-                    case "4":
-                        withdraw(bank, scanner);
-                        break;
-                    case "5":
-                        transfer(bank, scanner);
-                        break;
-                    case "0":
-                        running = false;
-                        break;
-                    default:
-                        System.out.println("Please choose a number from the menu.");
+                    case "1" -> register();
+                    case "2" -> deposit();
+                    case "3" -> withdraw();
+                    case "4" -> transfer();
+                    case "5" -> checkBalance();
+                    case "6" -> removeAccount();
+                    case "0" -> running = false;
+                    default -> System.out.println("Please choose a number from the menu.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Error: Please enter a valid number");
-            } catch (IllegalArgumentException | IllegalStateException e) {
+                System.out.println("Error: Please enter a valid whole number");
+            } catch (IllegalArgumentException | InvalidAmountException
+                     | InsufficientFundsException | InvalidPinException e) {
                 System.out.println("Error: " + e.getMessage());
             }
         }
         System.out.println("Goodbye!");
-        scanner.close();
     }
 
-    private static void printMenu(Bank bank) {
+    private static void printMenu() {
         System.out.println();
         System.out.println("=== " + bank.getName() + " ===");
-        System.out.println("1. Create account");
-        System.out.println("2. Show all accounts");
-        System.out.println("3. Deposit");
-        System.out.println("4. Withdraw");
-        System.out.println("5. Transfer");
+        System.out.println("1. Register customer");
+        System.out.println("2. Deposit");
+        System.out.println("3. Withdraw");
+        System.out.println("4. Transfer");
+        System.out.println("5. Check balance");
+        System.out.println("6. Remove account");
         System.out.println("0. Exit");
     }
 
-    private static void createAccount(Bank bank, Scanner scanner) {
-        System.out.print("Owner name: ");
-        String ownerName = scanner.nextLine();
-        System.out.print("Starting balance: ");
-        double startingBalance = Double.parseDouble(scanner.nextLine());
-        Account account = bank.createAccount(ownerName, startingBalance);
-        System.out.println("Created: " + account);
+    private static String ask(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine();
     }
 
-    private static void showAccounts(Bank bank) {
-        if (bank.getAccounts().isEmpty()) {
-            System.out.println("There are no accounts yet.");
-        }
-        for (Account account : bank.getAccounts()) {
-            System.out.println(account);
-        }
+    private static int askNumber(String prompt) {
+        return Integer.parseInt(ask(prompt).trim());
     }
 
-    private static void deposit(Bank bank, Scanner scanner) {
-        System.out.print("Account number: ");
-        int accountNumber = Integer.parseInt(scanner.nextLine());
-        System.out.print("Amount to deposit: ");
-        double amount = Double.parseDouble(scanner.nextLine());
-        Account account = bank.findAccount(accountNumber);
-        account.deposit(amount);
-        System.out.println("Done: " + account);
+    private static void register() {
+        String firstName = ask("First name: ");
+        String lastName = ask("Last name: ");
+        String pin = ask("Choose a 4-digit PIN: ");
+        System.out.println("Created: " + bank.registerCustomer(firstName, lastName, pin));
     }
 
-    private static void withdraw(Bank bank, Scanner scanner) {
-        System.out.print("Account number: ");
-        int accountNumber = Integer.parseInt(scanner.nextLine());
-        System.out.print("Amount to withdraw: ");
-        double amount = Double.parseDouble(scanner.nextLine());
-        Account account = bank.findAccount(accountNumber);
-        account.withdraw(amount);
-        System.out.println("Done: " + account);
+    private static void deposit() {
+        int number = askNumber("Account number: ");
+        bank.deposit(number, askNumber("Amount to deposit: "));
+        System.out.println("Deposit complete.");
     }
 
-    private static void transfer(Bank bank, Scanner scanner) {
-        System.out.print("From account number: ");
-        int fromNumber = Integer.parseInt(scanner.nextLine());
-        System.out.print("To account number: ");
-        int toNumber = Integer.parseInt(scanner.nextLine());
-        System.out.print("Amount to transfer: ");
-        double amount = Double.parseDouble(scanner.nextLine());
-        bank.transfer(fromNumber, toNumber, amount);
+    private static void withdraw() {
+        int number = askNumber("Account number: ");
+        int amount = askNumber("Amount to withdraw: ");
+        bank.withdraw(number, amount, ask("PIN: "));
+        System.out.println("Withdrawal complete.");
+    }
+
+    private static void transfer() {
+        int from = askNumber("From account number: ");
+        int to = askNumber("To account number: ");
+        int amount = askNumber("Amount to transfer: ");
+        bank.transfer(from, to, amount, ask("PIN: "));
         System.out.println("Transfer complete.");
-        System.out.println(bank.findAccount(fromNumber));
-        System.out.println(bank.findAccount(toNumber));
+    }
+
+    private static void checkBalance() {
+        int number = askNumber("Account number: ");
+        System.out.println("Balance: " + bank.checkBalance(number, ask("PIN: ")));
+    }
+
+    private static void removeAccount() {
+        int number = askNumber("Account number: ");
+        bank.removeAccount(number, ask("PIN: "));
+        System.out.println("Account removed.");
     }
 }
