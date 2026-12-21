@@ -536,4 +536,67 @@ class DiaryTest {
         assertFalse(aliyahDiary.isLocked());
         assertTrue(deoDiary.isLocked());
     }
+
+    @Test
+    void wrongPasswordExceptionKeepsItsMessage() {
+        WrongPasswordException exception = new WrongPasswordException("Wrong password");
+        assertEquals("Wrong password", exception.getMessage());
+    }
+
+    @Test
+    void wrongPasswordExceptionIsAnIllegalArgumentException() {
+        WrongPasswordException exception = new WrongPasswordException("Wrong password");
+        assertTrue(exception instanceof IllegalArgumentException);
+    }
+
+    @Test
+    void wrongPasswordExceptionCanBeThrownAndCaught() {
+        try {
+            throw new WrongPasswordException("Wrong password");
+        } catch (WrongPasswordException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
+
+    @Test
+    void entryNotFoundExceptionKeepsItsMessage() {
+        EntryNotFoundException exception = new EntryNotFoundException("Entry not found: 99");
+        assertEquals("Entry not found: 99", exception.getMessage());
+    }
+
+    @Test
+    void entryNotFoundExceptionIsAnIllegalArgumentException() {
+        EntryNotFoundException exception = new EntryNotFoundException("Entry not found: 99");
+        assertTrue(exception instanceof IllegalArgumentException);
+    }
+
+    @Test
+    void entryNotFoundExceptionCanBeThrownAndCaught() {
+        try {
+            throw new EntryNotFoundException("Entry not found: 99");
+        } catch (EntryNotFoundException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
+
+    @Test
+    void diaryLockedExceptionKeepsItsMessage() {
+        DiaryLockedException exception = new DiaryLockedException("The diary is locked. Unlock it first");
+        assertEquals("The diary is locked. Unlock it first", exception.getMessage());
+    }
+
+    @Test
+    void diaryLockedExceptionIsAnIllegalStateException() {
+        DiaryLockedException exception = new DiaryLockedException("The diary is locked. Unlock it first");
+        assertTrue(exception instanceof IllegalStateException);
+    }
+
+    @Test
+    void diaryLockedExceptionCanBeThrownAndCaught() {
+        try {
+            throw new DiaryLockedException("The diary is locked. Unlock it first");
+        } catch (DiaryLockedException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
 }

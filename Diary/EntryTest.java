@@ -162,4 +162,25 @@ class EntryTest {
         assertTrue(text.contains("3"));
         assertTrue(text.contains("My day"));
     }
+
+    @Test
+    void emptyFieldExceptionKeepsItsMessage() {
+        EmptyFieldException exception = new EmptyFieldException("Title cannot be empty");
+        assertEquals("Title cannot be empty", exception.getMessage());
+    }
+
+    @Test
+    void emptyFieldExceptionIsAnIllegalArgumentException() {
+        EmptyFieldException exception = new EmptyFieldException("Title cannot be empty");
+        assertTrue(exception instanceof IllegalArgumentException);
+    }
+
+    @Test
+    void emptyFieldExceptionCanBeThrownAndCaught() {
+        try {
+            throw new EmptyFieldException("Title cannot be empty");
+        } catch (EmptyFieldException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
 }

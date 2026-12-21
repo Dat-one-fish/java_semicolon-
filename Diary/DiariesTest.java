@@ -279,4 +279,46 @@ class DiariesTest {
         newDiary.unlockDiary("1234");
         assertTrue(newDiary.getEntries().isEmpty());
     }
+
+    @Test
+    void usernameTakenExceptionKeepsItsMessage() {
+        UsernameTakenException exception = new UsernameTakenException("Username already taken: Aliyah");
+        assertEquals("Username already taken: Aliyah", exception.getMessage());
+    }
+
+    @Test
+    void usernameTakenExceptionIsAnIllegalArgumentException() {
+        UsernameTakenException exception = new UsernameTakenException("Username already taken: Aliyah");
+        assertTrue(exception instanceof IllegalArgumentException);
+    }
+
+    @Test
+    void usernameTakenExceptionCanBeThrownAndCaught() {
+        try {
+            throw new UsernameTakenException("Username already taken: Aliyah");
+        } catch (UsernameTakenException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
+
+    @Test
+    void diaryNotFoundExceptionKeepsItsMessage() {
+        DiaryNotFoundException exception = new DiaryNotFoundException("No diary found for username: Deo");
+        assertEquals("No diary found for username: Deo", exception.getMessage());
+    }
+
+    @Test
+    void diaryNotFoundExceptionIsAnIllegalArgumentException() {
+        DiaryNotFoundException exception = new DiaryNotFoundException("No diary found for username: Deo");
+        assertTrue(exception instanceof IllegalArgumentException);
+    }
+
+    @Test
+    void diaryNotFoundExceptionCanBeThrownAndCaught() {
+        try {
+            throw new DiaryNotFoundException("No diary found for username: Deo");
+        } catch (DiaryNotFoundException e) {
+            assertNotNull(e.getMessage());
+        }
+    }
 }
